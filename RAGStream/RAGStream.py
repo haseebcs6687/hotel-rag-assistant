@@ -776,10 +776,12 @@ def main():
             * Pet-friendly in selected rooms
             * Free parking & airport shuttle (fees apply)
             
-            *Ask the assistant for more specific information.*
+       *Ask the assistant for more specific information.*
             """)
 
-   
+    # Keep the RAG engine's model in sync with the sidebar selection
+    if st.session_state.rag_system is not None:
+        st.session_state.rag_system.llm_model = model
 
     if not st.session_state.document_uploaded:
         document_text = DEFAULT_HOTEL_INFO
